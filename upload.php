@@ -1,6 +1,8 @@
 <?php
     // http://s1083932807.online-home/upload.php
 
+    // curl -v -X POST -F "file=@test.txt" http://s1083932807.online-home.ca/upload.php?path=/test_me_20260731.txt
+
     // path --> full path to upload file to server
 
     function makepath($fullpath) {
