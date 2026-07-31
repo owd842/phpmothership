@@ -1,4 +1,6 @@
 <?php
+    // http://s1083932807.online-home/upload.php
+
     // path --> full path to upload file to server
 
     function makepath($fullpath) {
@@ -138,8 +140,8 @@
         fwrite($data_file, $data_out);
 
         $meta_data = stream_get_meta_data($data_file);
-        $retrieved_path = $meta_data['uri'];
-        $absolute_path = realpath($retrieved_path);
+        $retrieved_path = trim(meta_data['uri']);
+        $absolute_path = trim(realpath($retrieved_path));
 
         if ( $retrieved_path != $absolute_path ) {
             array_push($logmsgs, "WARNING: retrieved_path=" . $retrieved_path . " absolute_path=" . $retrieved_path);
