@@ -4,7 +4,7 @@
     // filename
     // batchid
     // clientid
-       
+        
     // <root>/ow/clients/clientid_<####!!!!>/uploads/<fname>
     // <root>/ow/clients/clientid_<####!!!!>/uploads/batch_<####!!!!>/<fname>
     // <root>/ow/uploads/<fname>
@@ -32,33 +32,19 @@
     
     $clientid = Client::clientid();
 
-    ########
-    $batchid = Request::geturlparam("batchid");
-    $t_batchid = "";
-            
+    $batchid = Request::geturlparam("batchid");            
     $filename = Request::geturlparam("filename");
-    
-    $msgout = "data upload request: " . "batchid=" . $batchid . " filename=" . $filename . " clientid=" . $clientid;
+    $jobcode = Request::geturlparam("jobcode");
+
+    $msgout = "data upload request: filename=" . $filename . "|clientid=" . $clientid . "|jobcode=" . $jobcode . "|batchid=" . $batchid;
         
     Logger::logmsg($msgout);
 
     ########
-    
-    if ( ! isempty($clientid) ) {
 
-        if ( isempty($batchid) )
-            $uploadpath = $root . "/clients/clientid_" . $clientid . "/uploads";        
-        else
-            $uploadpath = $root . "/clients/clientid_" . $clientid . "/uploads/batch_" . $batchid;
-        
-    } else {
-
-        if ( isempty($batchid) )
-            $uploadpath = $root . "/uploads";
-        else
-            $uploadpath = $root . "/uploads/batch_" . $batchid;
-
-    }
+    $uploadpath = $root . ( isempty($clientid) ? "/uploads" : "/clients/clientid_" . $clientid . "/uploads" );
+    $uploadpath = $uploadpath . ( isempty($jobcode) ? "" : "/jobcode_" . $jobcode );
+    $uploadpath = $uploadpath . ( isempty($batchid) ? "" : "/batchid_" . $batchid );
     
     Logger::logmsg("uploadpath=" . $uploadpath);
         
